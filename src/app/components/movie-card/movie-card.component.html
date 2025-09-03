@@ -1,0 +1,49 @@
+
+<article
+  class="movie-card"
+  [class.widthBlock]="movies.length < 2"
+  [@cardHover]="hoverState"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  [routerLink]="['/movie', movie.id]"
+  [style.backgroundImage]="backgroundImageStyle"
+  [attr.data-title]="movie.title"
+>
+
+
+  <div class="card-hover-overlay" [class.visible]="hoverState === 'hovered'"></div>
+
+  <div class="rating-badge" [style.background]="getRatingColor(movie.rating)">
+    {{ movie.rating }}
+  </div>
+
+  <div
+    class="card-hover-content"
+    [@contentFade]="hoverState"
+    [class.visible]="hoverState === 'hovered'"
+  >
+    <div class="hover-info">
+      <p class="movie-director">
+        <span class="info-icon">🎬</span>
+        {{ movie.director }}
+      </p>
+
+      <p class="movie-cast">
+        <span class="info-icon">👥</span>
+        {{ movie.cast.slice(0, 3).join(', ') }}{{ movie.cast.length > 3 ? '...' : '' }}
+      </p>
+
+      <p class="movie-description">
+        {{movie.year}} г.
+      </p>
+    </div>
+
+    <button class="details-btn">
+      <span>Подробнее</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M5 12h14M12 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+
+</article>

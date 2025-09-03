@@ -1,0 +1,21 @@
+<div class="search-bar">
+  <div class="search-container">
+    <input
+      #searchInput
+      type="text"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()"
+      placeholder="Поиск фильмов..."
+      class="search-input"
+    />
+    <button (click)="onSearch()" class="search-button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+
+    <button (click)="clearSearch()"  class="clear-button">×</button>
+
+  </div>
+</div>

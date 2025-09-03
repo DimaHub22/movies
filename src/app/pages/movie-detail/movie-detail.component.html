@@ -1,0 +1,93 @@
+<div class="movie-detail-container">
+
+  <button class="back-button" (click)="goBack()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Назад к списку
+  </button>
+
+  <app-loading-spinner
+    *ngIf="loading"
+    message="Загружаем информацию о фильме..."
+    size="large">
+  </app-loading-spinner>
+
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="movie-detail" *ngIf="movie && !loading">
+
+    <div class="movie-detail">
+
+      <div class="movie-backdrop" [style.backgroundImage]="'url(' + movie.backdrop + ')'"></div>
+
+      <div class="movie-content">
+
+        <div class="movie-header">
+          <img
+            [src]="movie.poster"
+            [alt]="movie.title"
+            class="movie-poster"
+            loading="eager"
+          />
+
+          <div class="movie-info">
+            <h1 class="movie-title">{{ movie.title }}</h1>
+
+            <div class="movie-meta">
+              <span class="movie-year">{{ movie.year }}</span>
+              <span class="movie-duration">{{ movie.duration }} мин.</span>
+              <span class="movie-rating" [style.background]="getRatingColor(movie.rating)">
+  {{ movie.rating }}
+  </span>
+            </div>
+
+            <div class="movie-genres">
+              <span class="genre-tag" *ngFor="let genre of movie.genre">{{ genre }}</span>
+            </div>
+
+            <div class="movie-details">
+              <div class="detail-item">
+                <strong>Режиссер:</strong>
+                <span>{{ movie.director }}</span>
+              </div>
+
+              <div class="detail-item">
+                <strong>В ролях:</strong>
+                <span>{{ movie.cast}}</span>
+              </div>
+
+              <div class="detail-item">
+                <strong>Страна:</strong>
+                <span>{{ movie.country }}</span>
+              </div>
+
+              <div class="detail-item">
+                <strong>Язык:</strong>
+                <span>{{ movie.language }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="movie-description">
+          <h3>Описание</h3>
+          <p>{{ movie.description }}</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="not-found" *ngIf="!movie && !loading && !error">
+    <h2>Фильм не найден</h2>
+    <p>К сожалению, запрашиваемый фильм не существует или был удален.</p>
+    <button class="back-button" (click)="goBack()">
+      Вернуться к списку фильмов
+    </button>
+  </div>
+</div>

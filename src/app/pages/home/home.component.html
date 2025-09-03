@@ -1,0 +1,82 @@
+<div class="container">
+  <app-search [clearSerch]="clear$"  (searchChange)="onSearch($event)"></app-search>
+
+  <app-loading-spinner *ngIf="loading"
+                       message="Загружаем фильмы..."
+                       size="large">
+  </app-loading-spinner>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+
+  <div class="results-section" *ngIf="!loading && !error">
+    <div class="results-header">
+      <h2>Каталог фильмов</h2>
+
+      <p class="results-count" *ngIf="searchTerm; else res">Найдено фильмов: {{ totalCount }}</p>
+
+      <ng-template #res>
+        <p class="results-count">Всего фильмов: {{ totalCount }}</p>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="movies-grid" *ngIf="movies.length > 0; else notSerch">
+    <app-movie-card *ngFor="let movie of movies" [movies]="movies" [movie]="movie"></app-movie-card>
+  </div>
+
+  <ng-template #notSerch>
+    <div class="no-results">
+      <div class="no-results-content">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <h3>Фильмы не найдены</h3>
+        <p>Попробуйте изменить поисковый запрос или сбросить фильтры</p>
+
+        <button class="clear-search-btn" *ngIf="searchTerm" (click)="onSearch('')">
+          Сбросить поиск
+        </button>
+      </div>
+    </div>
+  </ng-template>
+
+
+  <div class="pagination" *ngIf="totalCount > 12">
+    <button
+      class="pagination-btn"
+      [class.disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)"
+      [disabled]="currentPage === 1"
+    >
+      ← Назад
+    </button>
+
+    <div class="pagination-pages" *ngFor="let page of getPages()">
+      <button
+        class="pagination-page"
+        [class.active]="page === currentPage"
+        (click)="onPageChange(page)"
+        [disabled]="page === currentPage">
+        {{ page }}
+      </button>
+
+    </div>
+
+    <button
+      class="pagination-btn"
+      [class.disabled]="currentPage === totalPages"
+      (click)="onPageChange(currentPage + 1)"
+      [disabled]="currentPage === totalPages"
+    >
+      Вперед →
+    </button>
+  </div>
+
+
+</div>
+
